@@ -1,0 +1,1237 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Корпус Права — юридическая помощь участникам СВО, ветеранам и их семьям</title>
+  <meta name="description" content="Военно-юридическое сопровождение там, где недостаточно государственного фонда: обжалование ВВК, споры с СОГАЗ, суды по статусу и выплатам.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Source+Serif+4:opsz,wght@8..60,400;8..60,500;8..60,600;8..60,700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+  <style>
+    /* ─── design tokens ─────────────────────────────────────────── */
+    :root {
+      /* paper / ink palette in OKLCH, never #fff or #000 */
+      --paper:        oklch(97.5% 0.006 85);
+      --paper-deep:   oklch(94.5% 0.008 85);
+      --paper-card:   oklch(99%   0.004 85);
+      --ink:          oklch(22%   0.02  25);
+      --ink-soft:     oklch(40%   0.015 25);
+      --ink-mute:     oklch(58%   0.012 25);
+      --rule:         oklch(86%   0.01  85);
+      --rule-deep:    oklch(74%   0.012 85);
+      /* the single accent: muted oxblood, like a court seal */
+      --seal:         oklch(38%   0.12  25);
+      --seal-deep:    oklch(30%   0.13  25);
+      --seal-tint:    oklch(94%   0.025 25);
+      --confirm:      oklch(40%   0.07  165);
+
+      --serif: 'Source Serif 4', 'Times New Roman', Georgia, serif;
+      --sans:  'Inter', system-ui, -apple-system, 'Segoe UI', sans-serif;
+
+      --measure: 65ch;
+    }
+
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    html { font-size: 17px; scroll-behavior: smooth; }
+    @media (min-width: 768px) { html { font-size: 18px; } }
+
+    body {
+      font-family: var(--sans);
+      background: var(--paper);
+      color: var(--ink);
+      line-height: 1.55;
+      font-feature-settings: 'kern', 'liga';
+      -webkit-font-smoothing: antialiased;
+      text-rendering: optimizeLegibility;
+    }
+
+    a { color: inherit; text-decoration: none; }
+    a:focus-visible { outline: 2px solid var(--seal); outline-offset: 3px; }
+    ::selection { background: var(--seal-tint); color: var(--ink); }
+
+    /* ─── layout shell ──────────────────────────────────────────── */
+    .page { max-width: 1200px; margin: 0 auto; padding: 0 1.25rem; }
+    @media (min-width: 768px) { .page { padding: 0 2.5rem; } }
+    @media (min-width: 1100px) { .page { padding: 0 4rem; } }
+
+    section {
+      padding: 4rem 0;
+      border-bottom: 1px solid var(--rule);
+    }
+    @media (min-width: 768px) { section { padding: 5.5rem 0; } }
+
+    /* ─── masthead — like a periodical's nameplate stamp ────────── */
+    .masthead {
+      border-top: 2px solid var(--ink);
+      border-bottom: 1px solid var(--rule-deep);
+      padding: 0.75rem 0 0.625rem;
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      gap: 1rem;
+      font-size: 0.7rem;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      color: var(--ink-mute);
+      flex-wrap: wrap;
+    }
+    .masthead strong { color: var(--ink); font-weight: 600; }
+    .masthead .right { font-variant-numeric: tabular-nums; }
+
+    /* ─── nameplate / hero ──────────────────────────────────────── */
+    .nameplate { padding: 4rem 0 4rem; border-bottom: 1px solid var(--rule); }
+    @media (min-width: 768px) { .nameplate { padding: 5.5rem 0 5rem; } }
+
+    .nameplate .kicker {
+      font-size: 0.75rem;
+      font-weight: 600;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--seal-deep);
+      margin-bottom: 1.5rem;
+    }
+    .nameplate h1 {
+      font-family: var(--serif);
+      font-weight: 600;
+      font-size: clamp(2.5rem, 8.5vw, 6rem);
+      line-height: 0.96;
+      letter-spacing: -0.025em;
+      color: var(--ink);
+      max-width: 14ch;
+    }
+    .nameplate .lede {
+      margin-top: 1.75rem;
+      font-family: var(--serif);
+      font-size: clamp(1.15rem, 2.2vw, 1.5rem);
+      line-height: 1.42;
+      max-width: 38ch;
+      color: var(--ink-soft);
+      font-weight: 400;
+    }
+    .nameplate .meta-line {
+      margin-top: 2.5rem;
+      padding-top: 1.5rem;
+      border-top: 1px solid var(--rule);
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 1.25rem;
+      font-size: 0.875rem;
+    }
+    @media (min-width: 768px) {
+      .nameplate .meta-line { grid-template-columns: repeat(3, 1fr); gap: 2rem; }
+    }
+    .nameplate .meta-line dt {
+      font-size: 0.7rem;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      color: var(--ink-mute);
+      margin-bottom: 0.375rem;
+    }
+    .nameplate .meta-line dd {
+      font-family: var(--serif);
+      font-size: 1.0625rem;
+      color: var(--ink);
+      font-variant-numeric: tabular-nums;
+    }
+    .nameplate .meta-line a:hover { color: var(--seal); }
+
+    /* ─── numbered section heads ────────────────────────────────── */
+    .section-head {
+      display: grid;
+      grid-template-columns: auto 1fr;
+      gap: 1.25rem;
+      align-items: baseline;
+      margin-bottom: 2.5rem;
+      max-width: 50rem;
+    }
+    @media (min-width: 768px) {
+      .section-head { gap: 1.75rem; margin-bottom: 3rem; }
+    }
+    .section-num {
+      font-family: var(--serif);
+      font-weight: 400;
+      font-size: clamp(1.75rem, 3.5vw, 2.5rem);
+      color: var(--seal);
+      font-feature-settings: 'onum';
+      line-height: 1;
+    }
+    .section-head h2 {
+      font-family: var(--serif);
+      font-weight: 600;
+      font-size: clamp(1.5rem, 3.2vw, 2.125rem);
+      line-height: 1.15;
+      letter-spacing: -0.015em;
+      color: var(--ink);
+    }
+    .section-head .standfirst {
+      grid-column: 2;
+      margin-top: 0.875rem;
+      font-family: var(--serif);
+      font-size: 1.0625rem;
+      line-height: 1.55;
+      color: var(--ink-soft);
+      max-width: 56ch;
+    }
+
+    /* ─── compass: when free, when paid ─────────────────────────── */
+    .compass {
+      display: grid;
+      grid-template-columns: 1fr;
+      border-top: 1.5px solid var(--ink);
+      border-bottom: 1.5px solid var(--ink);
+      max-width: 60rem;
+    }
+    @media (min-width: 720px) {
+      .compass { grid-template-columns: 1fr 1fr; }
+      .compass > div + div { border-left: 1px solid var(--rule); }
+    }
+    .compass > div { padding: 1.75rem 0; }
+    @media (min-width: 720px) {
+      .compass > div { padding: 2rem 2.25rem 2rem 0; }
+      .compass > div + div { padding: 2rem 0 2rem 2.25rem; }
+    }
+    .compass h3 {
+      font-size: 0.7rem;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      margin-bottom: 1rem;
+    }
+    .compass .left h3  { color: var(--confirm); }
+    .compass .right h3 { color: var(--seal-deep); }
+    .compass ul { list-style: none; }
+    .compass li {
+      padding: 0.625rem 0;
+      font-family: var(--serif);
+      font-size: 1.0625rem;
+      line-height: 1.4;
+      color: var(--ink);
+    }
+    .compass li + li { border-top: 1px dashed var(--rule); }
+    .compass .footnote {
+      margin-top: 1rem;
+      font-size: 0.8125rem;
+      color: var(--ink-mute);
+      line-height: 1.5;
+    }
+    .compass .footnote a {
+      color: var(--ink-soft);
+      text-decoration: underline;
+      text-decoration-color: var(--rule-deep);
+      text-underline-offset: 3px;
+    }
+    .compass .footnote a:hover { color: var(--seal); text-decoration-color: var(--seal); }
+
+    /* ─── roster of services ────────────────────────────────────── */
+    .roster {
+      counter-reset: srv;
+      max-width: 64rem;
+    }
+    .roster article {
+      counter-increment: srv;
+      padding: 1.875rem 0;
+      border-top: 1px solid var(--rule);
+      display: grid;
+      grid-template-columns: 3.5rem 1fr;
+      gap: 1.5rem;
+      align-items: baseline;
+    }
+    @media (min-width: 768px) {
+      .roster article { grid-template-columns: 4.5rem 1fr; gap: 2rem; padding: 2rem 0; }
+    }
+    .roster article:last-child { border-bottom: 1px solid var(--rule); }
+    .roster article::before {
+      content: counter(srv, decimal-leading-zero);
+      font-family: var(--serif);
+      font-size: 1rem;
+      color: var(--ink-mute);
+      font-variant-numeric: tabular-nums;
+      letter-spacing: 0.04em;
+    }
+    .roster h3 {
+      font-family: var(--serif);
+      font-weight: 600;
+      font-size: 1.25rem;
+      line-height: 1.25;
+      color: var(--ink);
+      margin-bottom: 0.625rem;
+      max-width: 38ch;
+    }
+    .roster p {
+      font-size: 0.9375rem;
+      line-height: 1.6;
+      color: var(--ink-soft);
+      max-width: 60ch;
+    }
+    .roster .citation {
+      margin-top: 0.75rem;
+      font-size: 0.78rem;
+      color: var(--ink-mute);
+      font-feature-settings: 'tnum';
+      letter-spacing: 0.01em;
+    }
+    .roster .citation strong { color: var(--seal-deep); font-weight: 600; }
+
+    /* ─── corpus: legal basis as a footnote apparatus ───────────── */
+    .corpus { max-width: 58rem; }
+    .corpus-row {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 0.5rem;
+      padding: 1.25rem 0;
+      border-top: 1px solid var(--rule);
+    }
+    @media (min-width: 720px) {
+      .corpus-row { grid-template-columns: 14rem 1fr; gap: 2rem; align-items: baseline; }
+    }
+    .corpus-row:last-child { border-bottom: 1px solid var(--rule); }
+    .corpus-row dt {
+      font-feature-settings: 'tnum';
+      font-size: 0.8125rem;
+      font-weight: 600;
+      color: var(--seal-deep);
+      letter-spacing: 0.01em;
+    }
+    .corpus-row dd {
+      font-family: var(--serif);
+      font-size: 1rem;
+      line-height: 1.45;
+      color: var(--ink);
+    }
+    .corpus-row dd em {
+      display: block;
+      font-style: normal;
+      font-family: var(--sans);
+      font-size: 0.8125rem;
+      color: var(--ink-mute);
+      margin-top: 0.375rem;
+      line-height: 1.5;
+    }
+
+    /* ─── process / how we work ─────────────────────────────────── */
+    .process { max-width: 58rem; }
+    .step {
+      padding: 1.75rem 0;
+      border-top: 1px solid var(--rule);
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 0.5rem;
+      align-items: baseline;
+    }
+    @media (min-width: 720px) {
+      .step { grid-template-columns: 9rem 1fr; gap: 2rem; }
+    }
+    .step:last-child { border-bottom: 1px solid var(--rule); }
+    .step-when {
+      font-size: 0.7rem;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--seal);
+    }
+    .step h3 {
+      font-family: var(--serif);
+      font-weight: 600;
+      font-size: 1.1875rem;
+      line-height: 1.3;
+      margin-bottom: 0.5rem;
+      max-width: 38ch;
+    }
+    .step p {
+      font-size: 0.9375rem;
+      color: var(--ink-soft);
+      line-height: 1.6;
+      max-width: 58ch;
+    }
+
+    /* ─── fees, tabular ─────────────────────────────────────────── */
+    .fees { max-width: 56rem; }
+    .fee-row {
+      display: grid;
+      grid-template-columns: 1fr auto;
+      gap: 1.25rem;
+      padding: 1.25rem 0;
+      border-top: 1px solid var(--rule);
+      align-items: baseline;
+    }
+    .fee-row:last-child { border-bottom: 1px solid var(--rule); }
+    .fee-name {
+      font-family: var(--serif);
+      font-size: 1.0625rem;
+      color: var(--ink);
+      max-width: 50ch;
+    }
+    .fee-name small {
+      display: block;
+      font-family: var(--sans);
+      font-size: 0.8125rem;
+      color: var(--ink-mute);
+      margin-top: 0.375rem;
+      line-height: 1.5;
+    }
+    .fee-price {
+      font-family: var(--serif);
+      font-size: 1.0625rem;
+      font-weight: 500;
+      color: var(--ink);
+      font-variant-numeric: tabular-nums;
+      white-space: nowrap;
+    }
+    .fee-note {
+      margin-top: 1.5rem;
+      font-size: 0.8125rem;
+      color: var(--ink-mute);
+      max-width: 64ch;
+      line-height: 1.55;
+    }
+    .fee-note strong { color: var(--ink); font-weight: 600; }
+
+    /* ─── form ──────────────────────────────────────────────────── */
+    .request-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 4rem;
+      max-width: 64rem;
+    }
+    @media (min-width: 900px) {
+      .request-grid { grid-template-columns: 1.1fr 1fr; gap: 5rem; }
+    }
+
+    .request-aside h3 {
+      font-family: var(--serif);
+      font-size: 1.5rem;
+      font-weight: 600;
+      line-height: 1.2;
+      margin-bottom: 1.25rem;
+      max-width: 22ch;
+    }
+    .request-aside p {
+      font-family: var(--serif);
+      font-size: 1.0625rem;
+      line-height: 1.55;
+      color: var(--ink-soft);
+      max-width: 38ch;
+      margin-bottom: 1rem;
+    }
+    .request-aside .direct {
+      margin-top: 2rem;
+      padding-top: 1.25rem;
+      border-top: 1px solid var(--rule);
+    }
+    .request-aside .direct dt {
+      font-size: 0.7rem;
+      font-weight: 600;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--ink-mute);
+      margin-bottom: 0.375rem;
+    }
+    .request-aside .direct dd {
+      font-family: var(--serif);
+      font-size: 1.5rem;
+      font-weight: 500;
+      color: var(--ink);
+      letter-spacing: -0.005em;
+      font-variant-numeric: tabular-nums;
+      margin-bottom: 1rem;
+    }
+    .request-aside .direct dd a:hover { color: var(--seal); }
+
+    .request {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 1.75rem;
+    }
+    .field { display: grid; gap: 0.5rem; }
+    .field label {
+      font-size: 0.7rem;
+      font-weight: 600;
+      letter-spacing: 0.08em;
+      color: var(--ink-soft);
+      text-transform: uppercase;
+    }
+    .field input,
+    .field textarea,
+    .field select {
+      font-family: var(--serif);
+      font-size: 1.0625rem;
+      padding: 0.75rem 0;
+      border: 0;
+      border-bottom: 1px solid var(--ink);
+      background: transparent;
+      color: var(--ink);
+      outline: none;
+      transition: border-color 0.18s cubic-bezier(0.16, 1, 0.3, 1);
+      width: 100%;
+    }
+    .field select { -webkit-appearance: none; appearance: none; cursor: pointer; }
+    .field input:focus,
+    .field textarea:focus,
+    .field select:focus { border-bottom-color: var(--seal); }
+    .field textarea { resize: vertical; min-height: 6rem; line-height: 1.5; }
+
+    .consent {
+      display: grid;
+      grid-template-columns: auto 1fr;
+      gap: 0.75rem;
+      align-items: baseline;
+      font-size: 0.8125rem;
+      color: var(--ink-soft);
+      line-height: 1.55;
+    }
+    .consent input { margin-top: 0.25rem; accent-color: var(--seal); width: auto; }
+    .consent a { color: var(--seal); text-decoration: underline; text-underline-offset: 3px; }
+
+    .submit {
+      font-family: var(--sans);
+      font-size: 0.9375rem;
+      font-weight: 600;
+      letter-spacing: 0.02em;
+      padding: 1rem 2rem;
+      background: var(--ink);
+      color: var(--paper);
+      border: 0;
+      cursor: pointer;
+      justify-self: start;
+      transition: background 0.22s cubic-bezier(0.16, 1, 0.3, 1), transform 0.22s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+    .submit:hover { background: var(--seal-deep); }
+    .submit:active { transform: translateY(1px); }
+    .submit:disabled { background: var(--ink-mute); cursor: not-allowed; }
+
+    .form-confirm {
+      padding: 1.5rem;
+      background: var(--seal-tint);
+      border-top: 2px solid var(--seal);
+      font-family: var(--serif);
+      font-size: 1.0625rem;
+      color: var(--ink);
+      line-height: 1.5;
+    }
+    .form-confirm strong { font-weight: 600; }
+    [hidden] { display: none !important; }
+
+    /* ─── colophon / footer ─────────────────────────────────────── */
+    footer { padding: 4rem 0 3rem; background: var(--paper-deep); }
+    .colophon {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 2.5rem;
+      font-size: 0.875rem;
+      color: var(--ink-soft);
+      line-height: 1.6;
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 0 1.25rem;
+    }
+    @media (min-width: 768px) {
+      .colophon { padding: 0 2.5rem; grid-template-columns: 2fr 1fr 1fr 1fr; gap: 3rem; }
+    }
+    @media (min-width: 1100px) { .colophon { padding: 0 4rem; } }
+
+    .colophon h4 {
+      font-size: 0.7rem;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--ink);
+      font-weight: 700;
+      margin-bottom: 1rem;
+    }
+    .colophon .brand-block .mark {
+      font-family: var(--serif);
+      font-size: 1.625rem;
+      font-weight: 600;
+      color: var(--ink);
+      line-height: 1;
+      letter-spacing: -0.01em;
+      margin-bottom: 0.625rem;
+    }
+    .colophon .brand-block p {
+      max-width: 38ch;
+      font-family: var(--serif);
+      font-size: 0.9375rem;
+    }
+    .colophon ul { list-style: none; }
+    .colophon li { padding: 0.25rem 0; }
+    .colophon a {
+      color: var(--ink-soft);
+      transition: color 0.18s;
+    }
+    .colophon a:hover { color: var(--seal); }
+
+    .imprint {
+      margin-top: 2.5rem;
+      padding: 1.5rem 1.25rem 0;
+      border-top: 1px solid var(--rule);
+      font-size: 0.7rem;
+      color: var(--ink-mute);
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+      max-width: 1200px;
+      margin-left: auto;
+      margin-right: auto;
+      display: flex;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 0.75rem;
+    }
+    @media (min-width: 768px) { .imprint { padding: 1.5rem 2.5rem 0; } }
+    @media (min-width: 1100px) { .imprint { padding: 1.5rem 4rem 0; } }
+
+    /* ─── small refinements ─────────────────────────────────────── */
+    .pull {
+      max-width: 60rem;
+      margin: 1rem 0;
+      padding: 1.5rem 0;
+      border-top: 1px solid var(--ink);
+      border-bottom: 1px solid var(--ink);
+      font-family: var(--serif);
+      font-size: clamp(1.125rem, 2vw, 1.375rem);
+      line-height: 1.4;
+      color: var(--ink);
+    }
+    .pull em {
+      font-style: italic;
+      color: var(--seal-deep);
+    }
+
+    .nav-anchor { scroll-margin-top: 1rem; }
+  </style>
+</head>
+<body>
+
+  <div class="page">
+
+    <!-- ──── masthead ──────────────────────────────────────────── -->
+    <div class="masthead">
+      <div class="left"><strong>Корпус Права</strong> · Бюро военно-юридического сопровождения</div>
+      <div class="right">Москва · приём по записи · с 09:00 до 21:00</div>
+    </div>
+
+    <!-- ──── hero / nameplate ──────────────────────────────────── -->
+    <header class="nameplate">
+      <div class="kicker">Юридическая помощь военнослужащим, ветеранам и их семьям</div>
+      <h1>Когда переписки и фонда уже недостаточно.</h1>
+      <p class="lede">
+        Мы беремся за дела, в которых нужно идти в суд: обжаловать заключение ВВК,
+        добиваться выплат от&nbsp;СОГАЗ, оспаривать отказ в&nbsp;статусе ветерана,
+        признавать безвестно отсутствующего, отстаивать жилищные субсидии и&nbsp;президентские выплаты.
+      </p>
+
+      <dl class="meta-line">
+        <div>
+          <dt>Бесплатная консультация</dt>
+          <dd><a href="tel:+78001234567">8 800 123 45 67</a></dd>
+        </div>
+        <div>
+          <dt>Электронная почта</dt>
+          <dd><a href="mailto:office@korpus-prava.example">office@korpus-prava.example</a></dd>
+        </div>
+        <div>
+          <dt>Опыт практики</dt>
+          <dd>с&nbsp;2014&nbsp;года · 600+ дел</dd>
+        </div>
+      </dl>
+    </header>
+
+    <!-- ──── § 1 honest disclosure ─────────────────────────────── -->
+    <section id="when" class="nav-anchor">
+      <div class="section-head">
+        <div class="section-num">§&nbsp;1</div>
+        <h2>Когда вам нужны мы, а когда&nbsp;— государственный фонд</h2>
+        <p class="standfirst">
+          Большую часть оформительской работы бесплатно делает Государственный фонд
+          «Защитники Отечества». Прежде чем нанимать частного юриста, проверьте,
+          не&nbsp;решается ли вопрос там. Это сэкономит время и&nbsp;деньги.
+        </p>
+      </div>
+
+      <div class="compass">
+        <div class="left">
+          <h3>Сначала — горячая линия 117</h3>
+          <ul>
+            <li>Оформление статуса ветерана боевых действий</li>
+            <li>Получение и&nbsp;замена удостоверения ВБД</li>
+            <li>Назначение льгот по&nbsp;ЖКУ и&nbsp;налогам</li>
+            <li>Постановка на&nbsp;учёт в&nbsp;соцорганах</li>
+            <li>Подбор санаторно-курортного лечения</li>
+            <li>Выдача ТСР и&nbsp;адаптация жилья инвалидам</li>
+            <li>Поиск пропавших без&nbsp;вести, забор ДНК</li>
+          </ul>
+          <p class="footnote">
+            За&nbsp;каждым обратившимся закрепляют социального координатора.
+            Адреса региональных филиалов&nbsp;— на&nbsp;<a href="https://gosfondveteranov.gov.ru/" target="_blank" rel="noopener">gosfondveteranov.gov.ru</a>.
+          </p>
+        </div>
+        <div class="right">
+          <h3>К&nbsp;нам — когда нужен суд</h3>
+          <ul>
+            <li>Обжалование заключения ВВК (вышестоящая комиссия и&nbsp;суд)</li>
+            <li>Спор с&nbsp;АО «СОГАЗ»: отказ или занижение страховой выплаты</li>
+            <li>Оспаривание формулировки «общее заболевание» вместо «военной травмы»</li>
+            <li>Признание безвестно отсутствующим, объявление погибшим</li>
+            <li>Оспаривание увольнения и&nbsp;восстановление на&nbsp;службе</li>
+            <li>Сложные жилищные субсидии и&nbsp;сертификаты</li>
+            <li>Наследственные споры в&nbsp;семьях погибших</li>
+          </ul>
+          <p class="footnote">
+            Если фонд уже отказал или вопрос изначально процессуальный (исковое заявление,
+            представительство в&nbsp;суде, апелляция)&nbsp;— это к&nbsp;адвокату.
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <!-- ──── § 2 services roster ───────────────────────────────── -->
+    <section id="services" class="nav-anchor">
+      <div class="section-head">
+        <div class="section-num">§&nbsp;2</div>
+        <h2>Дела, которые мы&nbsp;ведём</h2>
+        <p class="standfirst">
+          Каждое направление подкреплено судебной практикой бюро
+          и&nbsp;соответствующей нормативной базой. Узкая специализация: военное,
+          социальное, страховое право, споры с&nbsp;Минобороны и&nbsp;государственными страховщиками.
+        </p>
+      </div>
+
+      <div class="roster">
+        <article>
+          <div>
+            <h3>Обжалование решений военно-врачебной комиссии</h3>
+            <p>
+              Самая частая претензия&nbsp;— занижение тяжести увечья или формулировка
+              «общее заболевание» вместо «военной травмы». Готовим жалобу в&nbsp;вышестоящую
+              ВВК, при необходимости идём в&nbsp;суд с&nbsp;административным иском
+              и&nbsp;ходатайством о&nbsp;судебно-медицинской экспертизе.
+            </p>
+            <p class="citation">
+              <strong>Основание:</strong> Постановление Правительства РФ от&nbsp;04.07.2013 №&nbsp;565
+              (ред. от&nbsp;29.08.2025) · КАС&nbsp;РФ, гл.&nbsp;22
+            </p>
+          </div>
+        </article>
+
+        <article>
+          <div>
+            <h3>Споры с&nbsp;АО «СОГАЗ» о&nbsp;страховых выплатах</h3>
+            <p>
+              Если страховщик отказал, нарушил 15-дневный срок ответа или выплатил
+              страховую сумму как за&nbsp;лёгкое ранение вместо тяжёлого&nbsp;— подаём
+              претензию, затем иск с&nbsp;требованием доплаты, неустойки и&nbsp;штрафа
+              по&nbsp;Закону о&nbsp;защите прав потребителей.
+            </p>
+            <p class="citation">
+              <strong>Основание:</strong> ФЗ от&nbsp;28.03.1998 №&nbsp;52-ФЗ ·
+              Постановление Правительства РФ от&nbsp;29.07.1998 №&nbsp;855
+            </p>
+          </div>
+        </article>
+
+        <article>
+          <div>
+            <h3>Президентская выплата по&nbsp;Указу №&nbsp;98</h3>
+            <p>
+              До&nbsp;3&nbsp;млн&nbsp;₽ при ранении и&nbsp;до&nbsp;4&nbsp;млн&nbsp;₽ при инвалидности
+              вследствие военной травмы. Если в&nbsp;выплате отказали, потерялись документы или
+              перепутана формулировка причинной связи&nbsp;— восстанавливаем дело
+              и&nbsp;добиваемся перечисления.
+            </p>
+            <p class="citation">
+              <strong>Основание:</strong> Указ Президента РФ от&nbsp;05.03.2022 №&nbsp;98 ·
+              Указ от&nbsp;14.11.2024 №&nbsp;968
+            </p>
+          </div>
+        </article>
+
+        <article>
+          <div>
+            <h3>Признание военнослужащего безвестно отсутствующим</h3>
+            <p>
+              Без&nbsp;этого решения суда семья не&nbsp;получает выплат, пенсию по&nbsp;потере
+              кормильца и&nbsp;льгот. Готовим заявление в&nbsp;порядке особого производства,
+              собираем доказательства, ведём дело до&nbsp;вступления решения в&nbsp;силу.
+            </p>
+            <p class="citation">
+              <strong>Основание:</strong> ст.&nbsp;42–46 ГК&nbsp;РФ · гл.&nbsp;30 ГПК&nbsp;РФ
+            </p>
+          </div>
+        </article>
+
+        <article>
+          <div>
+            <h3>Оспаривание отказа в&nbsp;статусе ВБД</h3>
+            <p>
+              Оформляем ветеранское удостоверение через суд, если военкомат
+              или Управление кадров отказали из-за неполных документов, ошибок в&nbsp;справках
+              или сомнений в&nbsp;участии в&nbsp;боевых действиях.
+            </p>
+            <p class="citation">
+              <strong>Основание:</strong> ФЗ от&nbsp;12.01.1995 №&nbsp;5-ФЗ, ст.&nbsp;3, 16 ·
+              Постановление Правительства РФ от&nbsp;19.12.2003 №&nbsp;763
+            </p>
+          </div>
+        </article>
+
+        <article>
+          <div>
+            <h3>Жилищные субсидии и&nbsp;сертификаты</h3>
+            <p>
+              Оспаривание снятия с&nbsp;учёта нуждающихся, расчёт нормативной площади,
+              получение жилищной субсидии для уволенных по&nbsp;«Д»,
+              споры по&nbsp;государственным жилищным сертификатам.
+            </p>
+            <p class="citation">
+              <strong>Основание:</strong> ФЗ от&nbsp;27.05.1998 №&nbsp;76-ФЗ, ст.&nbsp;15 ·
+              Постановление Правительства РФ от&nbsp;06.09.1998 №&nbsp;1054
+            </p>
+          </div>
+        </article>
+
+        <article>
+          <div>
+            <h3>Наследство и&nbsp;семейные споры в&nbsp;семьях погибших</h3>
+            <p>
+              Восстановление сроков принятия наследства, раздел имущества,
+              признание родства, спор о&nbsp;приоритете между супругами и&nbsp;родителями
+              на&nbsp;единовременную выплату 7,4&nbsp;млн&nbsp;₽.
+            </p>
+            <p class="citation">
+              <strong>Основание:</strong> ГК&nbsp;РФ, ч.&nbsp;3 · СК&nbsp;РФ ·
+              Указ Президента РФ от&nbsp;05.03.2022 №&nbsp;98
+            </p>
+          </div>
+        </article>
+
+        <article>
+          <div>
+            <h3>Установление инвалидности и&nbsp;обжалование МСЭ</h3>
+            <p>
+              Если МСЭ отказала или установила более низкую группу, чем следует
+              из&nbsp;состояния здоровья после ранения,&nbsp;— обжалуем в&nbsp;Главное бюро,
+              затем в&nbsp;Федеральное и&nbsp;в&nbsp;суд.
+            </p>
+            <p class="citation">
+              <strong>Основание:</strong> ФЗ от&nbsp;24.11.1995 №&nbsp;181-ФЗ ·
+              Постановление Правительства РФ от&nbsp;05.04.2022 №&nbsp;588
+            </p>
+          </div>
+        </article>
+
+        <article>
+          <div>
+            <h3>Кредитные каникулы и&nbsp;долговые споры</h3>
+            <p>
+              Принудительная установка кредитных каникул, если банк отказывается их&nbsp;давать
+              мобилизованному, контрактнику или членам семьи. Списание долгов погибших
+              по&nbsp;ФЗ-377.
+            </p>
+            <p class="citation">
+              <strong>Основание:</strong> ФЗ от&nbsp;07.10.2022 №&nbsp;377-ФЗ ·
+              ст.&nbsp;6.1-1 ФЗ-353 «О&nbsp;потребительском кредите»
+            </p>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <!-- ──── § 3 corpus / legal basis ──────────────────────────── -->
+    <section id="basis" class="nav-anchor">
+      <div class="section-head">
+        <div class="section-num">§&nbsp;3</div>
+        <h2>Нормативная база, которой мы пользуемся ежедневно</h2>
+        <p class="standfirst">
+          Перечень условный, всё применяется в&nbsp;актуальной редакции.
+          Если приходит клиент с&nbsp;нестандартной ситуацией, исходим из&nbsp;первоисточника,
+          а&nbsp;не&nbsp;из&nbsp;разъяснений в&nbsp;интернете.
+        </p>
+      </div>
+
+      <dl class="corpus">
+        <div class="corpus-row">
+          <dt>ФЗ №&nbsp;5-ФЗ</dt>
+          <dd>
+            «О&nbsp;ветеранах» от&nbsp;12.01.1995
+            <em>Статус ветерана боевых действий, перечень категорий, объём льгот по&nbsp;ст.&nbsp;16.</em>
+          </dd>
+        </div>
+        <div class="corpus-row">
+          <dt>ФЗ №&nbsp;52-ФЗ</dt>
+          <dd>
+            «Об&nbsp;обязательном государственном страховании жизни и&nbsp;здоровья военнослужащих» от&nbsp;28.03.1998
+            <em>Размер страховых сумм, перечень страховых случаев, основания для отказа.</em>
+          </dd>
+        </div>
+        <div class="corpus-row">
+          <dt>ФЗ №&nbsp;306-ФЗ</dt>
+          <dd>
+            «О&nbsp;денежном довольствии военнослужащих» от&nbsp;07.11.2011
+            <em>Единовременная выплата при увольнении по&nbsp;«Д» вследствие военной травмы (ч.&nbsp;12, 12.1 ст.&nbsp;3).</em>
+          </dd>
+        </div>
+        <div class="corpus-row">
+          <dt>ФЗ №&nbsp;76-ФЗ</dt>
+          <dd>
+            «О&nbsp;статусе военнослужащих» от&nbsp;27.05.1998
+            <em>Жилищное обеспечение, гарантии, компенсации, права при увольнении.</em>
+          </dd>
+        </div>
+        <div class="corpus-row">
+          <dt>ФЗ №&nbsp;181-ФЗ</dt>
+          <dd>
+            «О&nbsp;социальной защите инвалидов в&nbsp;РФ» от&nbsp;24.11.1995
+            <em>ИПРА, ТСР, электронный сертификат с&nbsp;2025&nbsp;года.</em>
+          </dd>
+        </div>
+        <div class="corpus-row">
+          <dt>ФЗ №&nbsp;377-ФЗ</dt>
+          <dd>
+            «Об&nbsp;особенностях исполнения обязательств» от&nbsp;07.10.2022
+            <em>Кредитные каникулы для мобилизованных и&nbsp;добровольцев, списание долгов погибших.</em>
+          </dd>
+        </div>
+        <div class="corpus-row">
+          <dt>Указ №&nbsp;98</dt>
+          <dd>
+            Указ Президента РФ от&nbsp;05.03.2022
+            <em>Президентская выплата&nbsp;— 5&nbsp;млн&nbsp;₽ за&nbsp;гибель, до&nbsp;3&nbsp;млн&nbsp;₽ за&nbsp;ранение
+            (с&nbsp;учётом Указа №&nbsp;968 от&nbsp;14.11.2024).</em>
+          </dd>
+        </div>
+        <div class="corpus-row">
+          <dt>Постановление №&nbsp;565</dt>
+          <dd>
+            Постановление Правительства РФ от&nbsp;04.07.2013 (ред. 29.08.2025)
+            <em>Положение о&nbsp;военно-врачебной экспертизе. Категории годности, причинная связь, обжалование.</em>
+          </dd>
+        </div>
+        <div class="corpus-row">
+          <dt>Постановление №&nbsp;855</dt>
+          <dd>
+            Постановление Правительства РФ от&nbsp;29.07.1998
+            <em>Реализация ФЗ-52: перечень тяжёлых и&nbsp;лёгких увечий, дающих право на&nbsp;страховку.</em>
+          </dd>
+        </div>
+        <div class="corpus-row">
+          <dt>Постановление №&nbsp;763</dt>
+          <dd>
+            Постановление Правительства РФ от&nbsp;19.12.2003
+            <em>Единый образец удостоверения ветерана боевых действий, порядок выдачи.</em>
+          </dd>
+        </div>
+      </dl>
+    </section>
+
+    <!-- ──── § 4 process ───────────────────────────────────────── -->
+    <section id="process" class="nav-anchor">
+      <div class="section-head">
+        <div class="section-num">§&nbsp;4</div>
+        <h2>Как устроена работа с&nbsp;нами</h2>
+        <p class="standfirst">
+          Никакой эмоциональной риторики на&nbsp;сделке. Сначала проверяем,
+          есть&nbsp;ли вообще перспектива. Если её нет&nbsp;— говорим прямо.
+        </p>
+      </div>
+
+      <div class="process">
+        <div class="step">
+          <div class="step-when">Шаг&nbsp;1 · бесплатно</div>
+          <div>
+            <h3>Первичная консультация по&nbsp;телефону или в&nbsp;офисе</h3>
+            <p>
+              30&nbsp;минут. Слушаем суть, смотрим документы, отвечаем,
+              стоит&nbsp;ли вообще тратиться на&nbsp;юриста или достаточно обращения в&nbsp;Фонд.
+              Если перспективы нет&nbsp;— не&nbsp;берём дело.
+            </p>
+          </div>
+        </div>
+        <div class="step">
+          <div class="step-when">Шаг&nbsp;2 · до&nbsp;5 рабочих дней</div>
+          <div>
+            <h3>Правовое заключение</h3>
+            <p>
+              Письменный анализ ситуации со&nbsp;ссылками на&nbsp;нормы, шансы, сценарии,
+              срок и&nbsp;стоимость. С&nbsp;ним можно идти к&nbsp;другому юристу
+              для второго мнения.
+            </p>
+          </div>
+        </div>
+        <div class="step">
+          <div class="step-when">Шаг&nbsp;3 · соглашение</div>
+          <div>
+            <h3>Договор с&nbsp;понятной фиксированной ценой</h3>
+            <p>
+              Никаких процентов от&nbsp"выигрыша" и&nbsp;скрытых платежей. Поэтапная оплата,
+              акт после каждого этапа, возврат при отказе от&nbsp;ведения дела
+              на&nbsp;любом этапе.
+            </p>
+          </div>
+        </div>
+        <div class="step">
+          <div class="step-when">Шаг&nbsp;4 · процесс</div>
+          <div>
+            <h3>Подготовка документов и&nbsp;представительство</h3>
+            <p>
+              Жалобы, иски, ходатайства, экспертизы, заседания. На&nbsp;каждое заседание
+              направляем отчёт в&nbsp;тот&nbsp;же день. Доступ к&nbsp;делу через защищённый
+              кабинет, без чатов в&nbsp;мессенджерах.
+            </p>
+          </div>
+        </div>
+        <div class="step">
+          <div class="step-when">Шаг&nbsp;5 · после</div>
+          <div>
+            <h3>Сопровождение исполнения решения</h3>
+            <p>
+              Помогаем добиться фактического перечисления средств, получения удостоверения,
+              исполнения судебного акта&nbsp;— до&nbsp;того момента, когда обязанная сторона
+              сделала всё, что присудил суд.
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ──── § 5 fees ──────────────────────────────────────────── -->
+    <section id="fees" class="nav-anchor">
+      <div class="section-head">
+        <div class="section-num">§&nbsp;5</div>
+        <h2>Стоимость без&nbsp;маркетинговых уловок</h2>
+        <p class="standfirst">
+          Ниже&nbsp;— ориентиры. Финальную цену называем после изучения документов.
+          На&nbsp;первичной консультации цены не&nbsp;«накручиваем» под человека&nbsp;—
+          она зависит только от&nbsp;объёма работы.
+        </p>
+      </div>
+
+      <div class="fees">
+        <div class="fee-row">
+          <div class="fee-name">
+            Первичная консультация
+            <small>30&nbsp;минут, по&nbsp;телефону или в&nbsp;офисе. С&nbsp;документами&nbsp;— на&nbsp;месте</small>
+          </div>
+          <div class="fee-price">бесплатно</div>
+        </div>
+        <div class="fee-row">
+          <div class="fee-name">
+            Письменное правовое заключение
+            <small>Анализ перспектив с&nbsp;нормами, прецедентами и&nbsp;планом действий</small>
+          </div>
+          <div class="fee-price">от&nbsp;7 000 ₽</div>
+        </div>
+        <div class="fee-row">
+          <div class="fee-name">
+            Подготовка жалобы в&nbsp;вышестоящую ВВК
+            <small>С&nbsp;медицинской аргументацией и&nbsp;ходатайством о&nbsp;повторном освидетельствовании</small>
+          </div>
+          <div class="fee-price">от&nbsp;15 000 ₽</div>
+        </div>
+        <div class="fee-row">
+          <div class="fee-name">
+            Иск к&nbsp;АО «СОГАЗ» или Минобороны
+            <small>Подготовка иска, представительство в&nbsp;первой инстанции до&nbsp;решения</small>
+          </div>
+          <div class="fee-price">от&nbsp;45 000 ₽</div>
+        </div>
+        <div class="fee-row">
+          <div class="fee-name">
+            Признание безвестно отсутствующим / погибшим
+            <small>Особое производство, сбор доказательств, ведение дела до&nbsp;вступления решения в&nbsp;силу</small>
+          </div>
+          <div class="fee-price">от&nbsp;55 000 ₽</div>
+        </div>
+        <div class="fee-row">
+          <div class="fee-name">
+            Апелляция и&nbsp;кассация
+            <small>Если ведём дело с&nbsp;первой инстанции, скидка 30%</small>
+          </div>
+          <div class="fee-price">от&nbsp;30 000 ₽</div>
+        </div>
+      </div>
+
+      <p class="fee-note">
+        <strong>Семьям погибших бойцов первичная консультация и&nbsp;правовое заключение&nbsp;— бесплатно.</strong>
+        Поэтапная оплата&nbsp;— первый платёж после правового заключения и&nbsp;принятия дела
+        в&nbsp;работу, остальные суммы привязаны к&nbsp;завершению инстанций.
+      </p>
+    </section>
+
+    <!-- ──── § 6 contact ──────────────────────────────────────── -->
+    <section id="contact" class="nav-anchor">
+      <div class="section-head">
+        <div class="section-num">§&nbsp;6</div>
+        <h2>Связаться с&nbsp;нами</h2>
+        <p class="standfirst">
+          Чем подробнее опишете ситуацию, тем точнее ответим. Если истекает
+          процессуальный срок или назначено заседание&nbsp;— звоните, не&nbsp;пишите.
+        </p>
+      </div>
+
+      <div class="request-grid">
+        <aside class="request-aside">
+          <h3>Если у&nbsp;вас сейчас острая ситуация</h3>
+          <p>
+            Истёк месячный срок на&nbsp;обжалование решения ВВК, истекает 15-дневный срок
+            ответа от&nbsp;СОГАЗ, родственник пропал без&nbsp;вести в&nbsp;последние сутки&nbsp;—
+            не&nbsp;тратьте время на&nbsp;форму. Звоните.
+          </p>
+          <dl class="direct">
+            <dt>Дежурный адвокат</dt>
+            <dd><a href="tel:+78001234567">8 800 123 45 67</a></dd>
+            <dt>Telegram</dt>
+            <dd><a href="https://t.me/korpusprava" target="_blank" rel="noopener">@korpusprava</a></dd>
+          </dl>
+        </aside>
+
+        <form class="request" id="request-form" novalidate>
+          <div class="field">
+            <label for="name">Как к&nbsp;вам обращаться</label>
+            <input type="text" id="name" name="name" autocomplete="name" required>
+          </div>
+
+          <div class="field">
+            <label for="phone">Телефон для связи</label>
+            <input type="tel" id="phone" name="phone" autocomplete="tel" placeholder="+7 ___ ___ __ __" required>
+          </div>
+
+          <div class="field">
+            <label for="topic">Тип ситуации</label>
+            <select id="topic" name="topic" required>
+              <option value="" disabled selected>Выберите ближайшее</option>
+              <option>Обжалование заключения ВВК</option>
+              <option>Спор со страховой / СОГАЗ</option>
+              <option>Президентская выплата по Указу №&nbsp;98</option>
+              <option>Признание безвестно отсутствующим</option>
+              <option>Отказ в статусе ВБД</option>
+              <option>Жилищный вопрос</option>
+              <option>Наследство, семья</option>
+              <option>Инвалидность, МСЭ</option>
+              <option>Кредитные каникулы, долги</option>
+              <option>Другое</option>
+            </select>
+          </div>
+
+          <div class="field">
+            <label for="story">Коротко о&nbsp;ситуации</label>
+            <textarea id="story" name="story" rows="4" placeholder="Что произошло, какие документы есть на&nbsp;руках, кто уже отказал"></textarea>
+          </div>
+
+          <label class="consent">
+            <input type="checkbox" name="consent" required>
+            <span>
+              Соглашаюсь на&nbsp;обработку персональных данных в&nbsp;соответствии с&nbsp;ФЗ-152
+              и&nbsp;<a href="#privacy">политикой конфиденциальности</a>. Понимаю, что заявка
+              не&nbsp;создаёт обязательств сторон до&nbsp;подписания соглашения.
+            </span>
+          </label>
+
+          <button type="submit" class="submit">Отправить заявку</button>
+        </form>
+
+        <div class="form-confirm" id="form-confirm" hidden>
+          <strong>Заявка получена.</strong>
+          Дежурный адвокат позвонит в&nbsp;течение часа в&nbsp;рабочее время
+          либо в&nbsp;9:00 следующего рабочего дня.
+        </div>
+      </div>
+    </section>
+
+  </div>
+
+  <!-- ──── footer / colophon ────────────────────────────────────── -->
+  <footer>
+    <div class="colophon">
+      <div class="brand-block">
+        <div class="mark">Корпус&nbsp;Права</div>
+        <p>
+          Бюро военно-юридического сопровождения. Узкая специализация
+          по&nbsp;спорам, связанным с&nbsp;прохождением военной службы и&nbsp;статусом
+          ветерана боевых действий.
+        </p>
+      </div>
+
+      <div>
+        <h4>Разделы</h4>
+        <ul>
+          <li><a href="#when">Когда&nbsp;— к&nbsp;нам, когда&nbsp;— в&nbsp;Фонд</a></li>
+          <li><a href="#services">Дела, которые ведём</a></li>
+          <li><a href="#basis">Нормативная база</a></li>
+          <li><a href="#process">Как работаем</a></li>
+          <li><a href="#fees">Стоимость</a></li>
+        </ul>
+      </div>
+
+      <div>
+        <h4>Государственная помощь</h4>
+        <ul>
+          <li><a href="https://gosfondveteranov.gov.ru/" target="_blank" rel="noopener">Фонд «Защитники Отечества»</a></li>
+          <li><a href="tel:117">Горячая линия 117</a></li>
+          <li><a href="https://www.gosuslugi.ru/help/svo" target="_blank" rel="noopener">Госуслуги · СВО</a></li>
+          <li><a href="tel:88001014629">8&nbsp;800 101 46 29</a></li>
+        </ul>
+      </div>
+
+      <div>
+        <h4>Контакты</h4>
+        <ul>
+          <li><a href="tel:+78001234567">8&nbsp;800 123 45 67</a></li>
+          <li><a href="mailto:office@korpus-prava.example">office@korpus-prava.example</a></li>
+          <li>Москва, ул. Пресненская наб., 12</li>
+          <li>пн&nbsp;— вс, 09:00&nbsp;— 21:00</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="imprint">
+      <span>© 2026 Корпус&nbsp;Права · Все права защищены</span>
+      <span>Сайт носит информационный характер, не&nbsp;является публичной офертой</span>
+    </div>
+  </footer>
+
+  <script>
+    // ─── form interaction ─────────────────────────────────────────
+    // Static demo: prevent submit, swap form for confirmation block.
+    (function () {
+      const form = document.getElementById('request-form');
+      const confirm = document.getElementById('form-confirm');
+      if (!form) return;
+
+      form.addEventListener('submit', function (e) {
+        e.preventDefault();
+        if (!form.checkValidity()) {
+          form.reportValidity();
+          return;
+        }
+        const button = form.querySelector('.submit');
+        button.disabled = true;
+        button.textContent = 'Отправляем…';
+        // small intentional delay for perceived weight
+        setTimeout(function () {
+          form.hidden = true;
+          confirm.hidden = false;
+          confirm.scrollIntoView({ behavior: 'smooth', block: 'center' });
+        }, 400);
+      });
+
+      // ─── phone mask, light-touch ──────────────────────────────
+      const phone = document.getElementById('phone');
+      if (phone) {
+        phone.addEventListener('input', function () {
+          let v = phone.value.replace(/[^\d]/g, '');
+          if (v.startsWith('8')) v = '7' + v.slice(1);
+          if (!v.startsWith('7')) v = '7' + v;
+          v = v.slice(0, 11);
+          let out = '+7';
+          if (v.length > 1) out += ' ' + v.slice(1, 4);
+          if (v.length >= 5) out += ' ' + v.slice(4, 7);
+          if (v.length >= 8) out += ' ' + v.slice(7, 9);
+          if (v.length >= 10) out += ' ' + v.slice(9, 11);
+          phone.value = out;
+        });
+      }
+    })();
+  </script>
+
+</body>
+</html>
